@@ -1,7 +1,5 @@
 # API Calling to ChatGPT
 
-**Track:** Module 1 — Generative AI & APIs · **When:** Week 2, Day 1 · **Status:** Required
-
 This repository contains everything you need for this lab.
 
 ## Files

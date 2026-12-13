@@ -27,6 +27,17 @@ You're working as an AI automation specialist for an e-commerce company. Your te
 
 ---
 
+## Core path
+
+1. Configure the API client from an environment variable.
+2. Load one product image.
+3. Encode the image for the request.
+4. Build one product-listing prompt.
+5. Send one request and save the response.
+6. Process several products and record failures.
+
+> **Work requirement:** The tips provide guidance and partial templates. They do not provide the complete solution. You must write, run, test, and explain your own code.
+
 ## Introduction
 
 Welcome to the ChatGPT API lab! In this exercise, you'll learn how to integrate OpenAI's ChatGPT API into your applications. Specifically, you'll use GPT-4 Vision to analyze product images and generate professional product listings.
@@ -117,6 +128,9 @@ You have already received a key from Ironhack. Below are the steps to set your o
 
 **Code template (using HuggingFace dataset):**
 
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 # Install: pip install datasets
 from datasets import load_dataset
@@ -163,6 +177,8 @@ print(f"\n✓ Dataset prepared!")
 print(f"  Total products: {len(products_df)}")
 ```
 
+</details>
+
 Tip: if you are not using the requests library, this code will need to be adapted.
 
 Tip: if you are not using the PIL Image library, this code will need to be adapted.
@@ -179,6 +195,9 @@ Tip: if you are not using the PIL Image library, this code will need to be adapt
 **Objective:** Convert product images to base64 format for API transmission.
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 import base64
 
@@ -194,6 +213,8 @@ encoded_image = encode_image_to_base64(sample_path)
 print(f"Encoded image length: {len(encoded_image)} characters")
 print(f"Encoded prefix: {encoded_image[:40]}...")
 ```
+
+</details>
 
 **Expected outcome:** You should be able to encode images to base64 format.
 
@@ -211,6 +232,9 @@ print(f"Encoded prefix: {encoded_image[:40]}...")
 3. Specify the desired output format
 
 **Code template:**
+<details>
+<summary>Show code for this step (python)</summary>
+
 ```python
 def create_product_listing_prompt(product_name, price, category, additional_info=None):
     """
@@ -269,6 +293,8 @@ print("="*50)
 print(test_prompt[:500] + "...")  # Show first 500 characters
 ```
 
+</details>
+
 **Expected outcome:** You should have a well-structured prompt template.
 
 **Checkpoint:** Verify that your prompt includes all necessary information and clear instructions.
@@ -315,38 +341,10 @@ print(test_prompt[:500] + "...")  # Show first 500 characters
 
 ## Submission Guidelines
 
-### What to Submit
+Submit one `lab_proof.md` with the code or workflow export, one run or query with its input, the evidence it produced, the final output, and one failure or limitation you hit.
 
-**Required deliverables:**
-- [ ] Your complete `product_listing_generator.py` file
-- [ ] Generated product listings (JSON file with results)
-- [ ] Screenshots or output showing:
-  - Successful API calls
-  - Generated listings for at least 3 products
-  - Error handling examples
-- [ ] A brief report (1 page) including:
-  - How the API integration works
-  - Challenges you faced
-  - Quality of generated listings
-  - Potential improvements
-
-### How to Submit
-
-**Upload your work:**
-1. **For code files:** Upload your Python script
-2. **For JSON files:** Upload generated listings
-3. **For screenshots:** Upload PNG or JPG images
-4. **For reports:** Upload PDF or text file
-
-**Important notes:**
-- **DO NOT** include your API key in submitted files
-- Make sure your code uses environment variables for the API key
-- Test your code before submitting
-- Include comments explaining your approach
-
-**Due date:** Check with your instructor for the specific due date.
-
----
+- Make `lab_proof.md` the entry point for the reviewer.
+- Keep supporting files next to it and link them from `lab_proof.md`.
 
 ## Troubleshooting
 
@@ -496,3 +494,38 @@ These skills are directly applicable to building real-world AI applications and 
 ---
 
 *Great work on building your automated product listing generator! You've learned essential skills for working with AI APIs that you'll use throughout your AI career.*
+
+## Progressive tips and templates
+
+Use this section after you try the core path. Never place an API key in the notebook or commit it to GitHub.
+
+### Tip 1: Prove one request first
+
+Do not start the batch loop until one image produces one valid response.
+
+### Tip 2: Separate input, request, and output
+
+Use one function for image encoding, one for prompt creation, and one for the API call.
+
+
+## Learning flow and CFU
+
+Use this workflow for the lab.
+
+1. Complete the core path before you start optional work.
+2. Work on one step at a time. Use a 20-minute work block.
+3. After each block, write one sentence: what changed, what you observed, or what you will check next.
+4. If you are stuck for 10 minutes, stop. Record the symptom, two possible causes, and the smallest next check.
+5. Use AI for explanation, review, or debugging. Keep the final code, evidence, and decisions in your own files.
+
+### CFU check
+
+Submit `lab_proof.md` with these five items:
+
+- The lab goal and the artifact that you changed.
+- One input or run and the evidence that it produced.
+- The final output.
+- One failure, limitation, or unanswered question.
+- One reusable rule for your next lab.
+
+Use short sentences. Name files, commands, inputs, and outputs. This check supports clear technical writing, focused task steps, and structured reflection.
